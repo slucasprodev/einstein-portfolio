@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="Mini SPA about Albert Einstein, showcasing biography, discoveries, curiosities, contributions, and quotes. Educational portfolio project.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Albert Einstein - Mini SPA</title>
+
+<style>
+body { 
+    margin:0; 
+    font-family: Arial, sans-serif; 
+    background-color:#f2f2f2; 
+}
+.container { 
+    display:grid; 
+    grid-template-columns: repeat(12, 1fr); 
+    gap:10px; 
+}
+
+/* Header and footer*/
+header, footer { 
+    grid-column:1/-1; 
+    background: linear-gradient(90deg, #3f5c7a, #5a7aa0); 
+    color:white; 
+    text-align:center; 
+    padding:25px 0; /* same padding for proportionality */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+footer { box-shadow: 0 -2px 5px rgba(0,0,0,0.2); }
+
+.menu { 
+    grid-column:6/12; 
+    justify-content:center; 
+    display:flex; 
+    gap:20px; 
+    padding:15px 0; 
+}
+.menu ul { 
+    list-style:none; 
+    margin:0; 
+    padding:0; 
+    display:flex; 
+}
+.menu li { float:none; }
+.menu a, .menu a:link { 
+    text-decoration:none; 
+    padding:8px 16px; 
+    border:1px solid #3f5c7a; 
+    color:#3f5c7a; 
+    border-radius:5px;
+    box-shadow:1px 1px 5px rgba(0,0,0,0.2);
+    transition: all 0.3s ease; 
+    cursor:pointer;
+}
+.menu a:hover { 
+    transform:scale(1.05); 
+    background-color:#3f5c7a; 
+    color:white; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.menu a.ativo { 
+    background-color:#3f5c7a; 
+    color:white; 
+    font-weight:bold; 
+}
+
+.imagem_einstein { grid-column:1/3; }
+.imagem_einstein img { 
+    width:100%; 
+    height:auto; 
+    display:block; 
+    border-radius:5px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+}
+
+.principal { 
+    grid-column:4/12; 
+    padding:0 15px; 
+    text-align:justify; 
+}
+
+/* spa fade */
+.secao { 
+    display:none; 
+    opacity:0; 
+    transition: opacity 0.5s ease; 
+}
+.secao.mostra { 
+    display:block; 
+    opacity:1; 
+}
+
+/* Responsive */
+@media only screen and (max-width:767px) {
+    .imagem_einstein, .principal { grid-column:1/-1; width:100%; float:none; }
+    .menu { grid-column:1/-1; justify-content:center; }
+    .menu ul { flex-direction:column; align-items:center; gap:10px; }
+}
+
+/* hover effect on list items */
+.principal ul li {
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background-color: #ffffff; /* default white */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.principal ul li:hover {
+    background-color: #e0f0ff; /* light blue */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<header class="container">
+<h1>Albert Einstein</h1>
+</header>
+
+<nav class="container menu">
+<ul>
+<li><a id="btnBio" class="ativo">Biography</a></li>
+<li><a id="btnObras">Discoveries</a></li>
+<li><a id="btnCuriosidades">Curiosities</a></li>
+<li><a id="btnContribuicoes">Contributions</a></li>
+<li><a id="btnFrases">Quotes</a></li>
+</ul>
+</nav>
+
+<div class="container">
+<aside class="imagem_einstein">
+<img src="einstein.png" alt="Photo of Albert Einstein">
+<div>
+<p><strong>Profession:</strong> Theoretical Physicist</p>
+<p><strong>Birth:</strong> 03/14/1879, Ulm, Germany</p>
+<p><strong>Death:</strong> 04/18/1955, Princeton, USA</p>
+</div>
+</aside>
+
+<section class="principal">
+<!-- biography -->
+<div id="biografia" class="secao mostra">
+<h1>Biography</h1>
+<p>Albert Einstein was a German theoretical physicist, widely recognized as one of the greatest scientists of all time. He developed the theory of relativity, one of the pillars of modern physics.</p>
+<p>His work revolutionized the understanding of space, time, gravity, and energy. The famous mass-energy equivalence equation showed that mass can be converted into energy.</p>
+<p>Einstein received the 1921 Nobel Prize in Physics for explaining the photoelectric effect, a fundamental discovery for quantum physics.</p>
+</div>
+
+<!-- Discoveries -->
+<div id="descobertas" class="secao">
+<h1>Discoveries</h1>
+<ul>
+<li><strong>Special Theory of Relativity (1905)</strong> – Space and time are relative; basis for GPS and modern physics.</li>
+<li><strong>General Theory of Relativity (1915)</strong> – Gravity as the curvature of space-time; affects satellite orbits.</li>
+<li><strong>Photoelectric Effect (1921)</strong> – Explained how light generates electricity; basis for solar panels.</li>
+<li><strong>E = mc²</strong> – Mass and energy are equivalent; central concept in nuclear energy and medical technologies.</li>
+<li><strong>Quantum Mechanics Contributions</strong> – Research on photons and radiation; influences lasers, semiconductors, and modern electronics.</li>
+</ul>
+</div>
+
+<!-- Curiosities -->
+<div id="curiosidades" class="secao">
+<h1>Curiosities</h1>
+<ul>
+<li>He received the Nobel Prize only for the photoelectric effect, not relativity.</li>
+<li>He was a talented violinist and loved music.</li>
+<li>Had eccentric habits, like not wearing socks.</li>
+<li>Actively participated in social and scientific debates.</li>
+<li>Was invited to be the president of Israel but declined.</li>
+</ul>
+</div>
+
+<!-- Contributions -->
+<div id="contribuicoes" class="secao">
+<h1>Contributions</h1>
+<ul>
+<li><strong>GPS and Navigation:</strong> Time corrections in satellites based on relativity.</li>
+<li><strong>Solar Panels:</strong> Application of the photoelectric effect to generate electricity.</li>
+<li><strong>Nuclear Energy:</strong> E = mc² concept applied in power plants and medicine.</li>
+<li><strong>Modern Electronics:</strong> Lasers, semiconductors, and communication technology.</li>
+<li><strong>Science & Education:</strong> Global influence in physics, mathematics, and scientific philosophy.</li>
+</ul>
+</div>
+
+<!-- Quotes -->
+<div id="frases" class="secao">
+<h1>Quotes</h1>
+<ul>
+<li>"Imagination is more important than knowledge. Knowledge is limited; imagination encircles the world."</li>
+<li>"Try not to become a man of success, but rather try to become a man of value."</li>
+<li>"Life is like riding a bicycle. To keep your balance you must keep moving."</li>
+<li>"Education is what remains after one has forgotten what one has learned in school."</li>
+<li>"The mind that opens to a new idea never returns to its original size."</li>
+</ul>
+</div>
+</section>
+</div>
+
+<footer class="container">
+<h1>Developed for educational purposes</h1>
+</footer>
+
+<script>
+// Buttons
+const btnBio = document.getElementById("btnBio");
+const btnObras = document.getElementById("btnObras");
+const btnCuriosidades = document.getElementById("btnCuriosidades");
+const btnContribuicoes = document.getElementById("btnContribuicoes");
+const btnFrases = document.getElementById("btnFrases");
+
+// Sections
+const secBio = document.getElementById("biografia");
+const secObras = document.getElementById("descobertas");
+const secCur = document.getElementById("curiosidades");
+const secCon = document.getElementById("contribuicoes");
+const secFrases = document.getElementById("frases");
+
+// Show section function
+function showSection(sec){
+    secBio.classList.remove("mostra");
+    secObras.classList.remove("mostra");
+    secCur.classList.remove("mostra");
+    secCon.classList.remove("mostra");
+    secFrases.classList.remove("mostra");
+
+    btnBio.classList.remove("ativo");
+    btnObras.classList.remove("ativo");
+    btnCuriosidades.classList.remove("ativo");
+    btnContribuicoes.classList.remove("ativo");
+    btnFrases.classList.remove("ativo");
+
+    if(sec==="bio"){ secBio.classList.add("mostra"); btnBio.classList.add("ativo"); }
+    if(sec==="obras"){ secObras.classList.add("mostra"); btnObras.classList.add("ativo"); }
+    if(sec==="curiosities"){ secCur.classList.add("mostra"); btnCuriosidades.classList.add("ativo"); }
+    if(sec==="contributions"){ secCon.classList.add("mostra"); btnContribuicoes.classList.add("ativo"); }
+    if(sec==="quotes"){ secFrases.classList.add("mostra"); btnFrases.classList.add("ativo"); }
+}
+
+// Events
+btnBio.addEventListener("click", ()=>showSection("bio"));
+btnObras.addEventListener("click", ()=>showSection("obras"));
+btnCuriosidades.addEventListener("click", ()=>showSection("curiosities"));
+btnContribuicoes.addEventListener("click", ()=>showSection("contributions"));
+btnFrases.addEventListener("click", ()=>showSection("quotes"));
+</script>
+
+</body>
+</html>
